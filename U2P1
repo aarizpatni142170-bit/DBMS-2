@@ -1,0 +1,13 @@
+DECLARE
+BEGIN
+    UPDATE STAFF
+    SET BasicPay = BasicPay + (BasicPay * 10 / 100)
+    WHERE Dno = 10;
+
+    IF SQL%ROWCOUNT > 0 THEN
+        DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || ' Records Updated Successfully');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('No Records Found');
+    END IF;
+END;
+/
