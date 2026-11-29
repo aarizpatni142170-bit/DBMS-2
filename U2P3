@@ -1,0 +1,29 @@
+DECLARE
+    CURSOR staff_cur(d_no NUMBER) IS
+        SELECT SName, BasicPay
+        FROM STAFF
+        WHERE Dno = d_no;
+
+    v_gross NUMBER;
+BEGIN
+    FOR dept IN (SELECT DISTINCT Dno FROM STAFF)
+    LOOP
+        v_gross := 0;
+
+        DBMS_OUTPUT.PUT_LINE('Department No: ' || dept.Dno);
+
+        FOR staff_rec IN staff_cur(dept.Dno)
+        LOOP
+            DBMS_OUTPUT.PUT_LINE('Name: ' || staff_rec.SName);
+            DBMS_OUTPUT.PUT_LINE('Basic Pay: ' || staff_rec.BasicPay);
+
+            v_gross := v_gross + staff_rec.BasicPay
+                       + (staff_rec.BasicPay * 0.55) + 500
+                       - (staff_rec.BasicPay * 0.10);
+        END LOOP;
+
+        DBMS_OUTPUT.PUT_LINE('Total Gross Pay: ' || v_gross);
+        DBMS_OUTPUT.PUT_LINE('----------------------');
+    END LOOP;
+END;
+/
